@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Afia Pay - Fraud Detection</title>
+<title>Afia Pay · Fraud Detection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -285,7 +285,7 @@
       </div>
       <div class="userBar">
         <span id="userName" style="color: var(--creamDim); font-size: 0.85rem;"></span>
-        <span class="walletChip" id="walletChip">GH-C 0.00</span>
+        <span class="walletChip" id="walletChip">GH₵ 0.00</span>
         <button class="logoutBtn" onclick="doLogout()">Log Out</button>
       </div>
     </header>
@@ -293,7 +293,7 @@
     <div class="baselineRow" id="baselineRow">
       <div class="statCard"><div class="statValue" id="statTotal">0</div><div class="statLabel">Transactions</div></div>
       <div class="statCard"><div class="statValue" id="statFlagged">0</div><div class="statLabel">Flagged</div></div>
-      <div class="statCard"><div class="statValue" id="statAvg">GH-C 0</div><div class="statLabel">Your Typical Amount</div></div>
+      <div class="statCard"><div class="statValue" id="statAvg">GH₵ 0</div><div class="statLabel">Your Typical Amount</div></div>
       <div class="statCard"><div class="statValue" id="statHours">--</div><div class="statLabel">Your Usual Hours</div></div>
     </div>
 
@@ -301,7 +301,7 @@
       <div class="panel">
         <div class="panelLabel">Send Money (Simulated)</div>
         <div class="field"><label>Recipient</label><input type="text" id="sendRecipient" placeholder="e.g. Kwame Mensah"></div>
-        <div class="field"><label>Amount (GH-C)</label><input type="number" id="sendAmount" placeholder="e.g. 50"></div>
+        <div class="field"><label>Amount (GH₵)</label><input type="number" id="sendAmount" placeholder="e.g. 50"></div>
         <button class="primaryBtn" id="sendBtn" onclick="doSend()">Send</button>
         <div id="sendError"></div>
         <div id="resultArea" style="margin-top: 1.5rem;">
@@ -324,7 +324,7 @@
     </div>
   </div>
 
-  <footer>Afia Pay Fraud Detection - portfolio project - rules plus ML plus personal baseline screening</footer>
+  <footer>Afia Pay Fraud Detection · portfolio project · rules plus ML plus personal baseline screening</footer>
 </div>
 
 <script>
@@ -408,7 +408,7 @@
       if (!meRes.ok) throw new Error("Session expired");
       const me = await meRes.json();
       document.getElementById("userName").textContent = me.full_name;
-      document.getElementById("walletChip").textContent = "GH-C " + me.wallet_balance.toFixed(2);
+      document.getElementById("walletChip").textContent = "GH₵ " + me.wallet_balance.toFixed(2);
       showDashboardView();
       await loadBaseline();
       await loadHistory();
@@ -421,8 +421,8 @@
     try {
       const res = await fetch(API_BASE + "/transactions/baseline", { headers: authHeaders() });
       const b = await res.json();
-      document.getElementById("statAvg").textContent = b.txn_count > 0 ? "GH-C " + b.avg_amount.toFixed(0) : "Learning...";
-      document.getElementById("statHours").textContent = b.txn_count >= 5 ? (b.typical_hour_start + ":00 - " + b.typical_hour_end + ":00") : "Learning...";
+      document.getElementById("statAvg").textContent = b.txn_count > 0 ? "GH₵ " + b.avg_amount.toFixed(0) : "Learning...";
+      document.getElementById("statHours").textContent = b.txn_count >= 5 ? (b.typical_hour_start + ":00 to " + b.typical_hour_end + ":00") : "Learning...";
     } catch (err) {
       // baseline card just stays at defaults if this fails
     }
@@ -467,7 +467,7 @@
         : '<div class="noFlagsMini">No rule flags triggered.</div>';
 
       return '<div class="historyItem ' + level + '" onclick="toggleDetail(' + i + ')">' +
-        '<div class="historyTop"><span>' + t.recipient + ' - GH-C ' + t.amount.toFixed(2) + '</span>' +
+        '<div class="historyTop"><span>' + t.recipient + ' · GH₵ ' + t.amount.toFixed(2) + '</span>' +
         '<span class="badge ' + level + '">' + (t.is_flagged ? t.risk_level : "cleared") + '</span></div>' +
         '<div class="historyDesc">' + new Date(t.timestamp).toLocaleString() + '</div>' +
         '<div class="flagDetail" id="detail-' + i + '">' + flagsHtml + '</div>' +
@@ -520,7 +520,7 @@
       if (!res.ok) { const d = await res.json().catch(() => null); throw new Error(d?.detail || "Transaction failed"); }
       const data = await res.json();
       renderSendResult(data);
-      document.getElementById("walletChip").textContent = "GH-C " + data.wallet_balance.toFixed(2);
+      document.getElementById("walletChip").textContent = "GH₵ " + data.wallet_balance.toFixed(2);
       document.getElementById("sendRecipient").value = "";
       document.getElementById("sendAmount").value = "";
       await loadBaseline();

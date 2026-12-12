@@ -80,13 +80,16 @@ def send_money(
     decision = DECISION_BY_LEVEL[risk_level]
     is_flagged = decision != "allow"
 
-    explanation_parts = [global_result.explanation]
-    if personal_flags:
-        summary = "; ".join(f"{f['rule']} ({f['severity']})" for f in personal_flags)
-        explanation_parts.append(f"Personal baseline flags: {summary}.")
+    verdict = {"block": "Blocked", "review": "Held for review", "allow": "Approved"}[decision]
+    reasons = [f["description"] for f in personal_flags]
+    reasons += [f.description for f in global_result.rule_flags]
+    if reasons:
+        lead = "Approved, but worth noting" if decision == "allow" else verdict
+        explanation = f"{lead}: " + "; ".join(r.rstrip(".") for r in reasons) + "."
     else:
-        explanation_parts.append("No deviation from your usual behavior.")
-    explanation = " ".join(explanation_parts)
+        explanation = f"{verdict}: this matches your usual behaviour and no fraud rules were triggered."
+    if global_result.ml_score is not None:
+        explanation += f" ML model fraud probability: {global_result.ml_score:.1%}."
 
     txn = Transaction(
         user_id=current_user.id,

@@ -41,7 +41,7 @@ def check_full_balance_drain(txn: TransactionRequest) -> RuleFlag | None:
             rule="full_balance_drain",
             description=(
                 f"Transaction empties {drained_ratio:.0%} of the sender's balance "
-                f"in a single {txn.type.value.lower()} — a common account-takeover pattern."
+                f"in a single {txn.type.value.lower()} which is a common account takeover pattern."
             ),
             severity="high",
         )
@@ -93,8 +93,8 @@ def check_dest_balance_unchanged(txn: TransactionRequest) -> RuleFlag | None:
         return RuleFlag(
             rule="dest_balance_unchanged",
             description=(
-                "Recipient's balance shows no change despite a nonzero transfer amount — "
-                "consistent with cash-out through an unrecorded agent/ATM channel."
+                "Recipient's balance shows no change despite a nonzero transfer amount, "
+                "consistent with cash-out through an unrecorded agent or ATM channel."
             ),
             severity="medium",
         )
@@ -113,7 +113,7 @@ def check_large_amount(txn: TransactionRequest) -> RuleFlag | None:
         return RuleFlag(
             rule="large_amount",
             description=(
-                f"Transaction amount ({txn.amount:,.2f}) exceeds the large-transaction "
+                f"Transaction amount ({txn.amount:,.2f}) exceeds the large transaction "
                 f"threshold ({LARGE_TRANSACTION_THRESHOLD:,.2f}) and warrants extra scrutiny."
             ),
             severity="low",

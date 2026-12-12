@@ -44,7 +44,7 @@ def check_against_baseline(
         if is_new_recipient and amount > baseline.avg_amount * 1.5:
             flags.append({
                 "rule": "personal_new_recipient_high_amount",
-                "description": "First-ever transfer to this recipient, above your usual amount",
+                "description": "First ever transfer to this recipient, above your usual amount",
                 "severity": "medium",
             })
 
@@ -100,7 +100,7 @@ def check_against_baseline(
     if repeated_insufficient >= 5:
         flags.append({
             "rule": "personal_repeated_insufficient_attempts",
-            "description": f"{repeated_insufficient} failed insufficient-balance attempts to {recipient} in the last 15 minutes, looks like probing",
+            "description": f"{repeated_insufficient} failed attempts with insufficient balance to {recipient} in the last 15 minutes, which looks like probing",
             "severity": "high",
         })
 
